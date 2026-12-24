@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPORT="pq-tls-readiness.json"
+REPORT="${RUNNER_TEMP:-.}/pq-tls-readiness.json"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/null}"
 OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
 

@@ -54,10 +54,14 @@ Or keep the list in a file (one hostname per line, `#` comments allowed):
 Use the outputs to gate a deploy, or upload `pq-tls-readiness.json` as a build artifact:
 
 ```yaml
+      - uses: voidly-ai/pq-tls-check-action@v1
+        id: pq
+        with:
+          hosts: 'example.com'
       - uses: actions/upload-artifact@v4
         with:
           name: pq-tls-readiness
-          path: pq-tls-readiness.json
+          path: ${{ steps.pq.outputs.report-json }}
 ```
 
 ## What this measures — and what it does not
