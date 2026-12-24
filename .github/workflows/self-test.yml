@@ -1,0 +1,28 @@
+name: self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the action against itself (warn only)
+        id: pq
+        uses: ./
+        with:
+          hosts: 'cloudflare.com,google.com,github.com'
+          fail-on-classical: 'false'
+      - name: Show outputs
+        run: |
+          echo "total=${{ steps.pq.outputs.hosts-total }}"
+          echo "hybrid=${{ steps.pq.outputs.hybrid-ok }}"
+          echo "classical=${{ steps.pq.outputs.classical }}"
+          echo "errors=${{ steps.pq.outputs.probe-errors }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pq-tls-readiness
+          path: ${{ steps.pq.outputs.report-json }}
