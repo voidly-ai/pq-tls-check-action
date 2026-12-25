@@ -82,6 +82,9 @@ if classical > 0:
         "48 hours: per-host handshake evidence, what a classical X25519 answer means for harvest-now-decrypt-later, "
         "and a 90-day checklist for whoever runs your edge: "
         "<https://voidly.ai/pq-brief?utm_source=github_action&utm_medium=ci_summary&utm_campaign=pq_tls_check>.",
+        "",
+        "Chasing one of those vendors? Free copy-paste email template (three questions, no pitch, "
+        "your name on it): <https://voidly.ai/pq-ask.txt?utm_source=github_action&utm_medium=ci_summary&utm_campaign=pq_tls_check>.",
     ]
 with open(summary_path, "a") as f:
     f.write("\n".join(lines) + "\n")
