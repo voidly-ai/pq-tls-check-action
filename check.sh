@@ -73,6 +73,16 @@ lines = [
     "Reproduce locally: `pip install voidly-verify==" + os.environ.get("INPUT_VERSION", "0.2.5") + "` then "
     "`voidly-verify pq-tls --hosts ...`. See <https://voidly-verify-docs.pages.dev/?utm_source=github-action&utm_medium=ci&utm_campaign=pq_tls_check>.",
 ]
+
+if classical > 0:
+    lines += [
+        "",
+        "**Next step:** " + str(classical) + " host(s) here still negotiate a classical key exchange. "
+        "The $49 one-time Pre-Q-Day TLS Readiness Brief takes up to 10 hostnames and returns a two-page PDF within "
+        "48 hours: per-host handshake evidence, what a classical X25519 answer means for harvest-now-decrypt-later, "
+        "and a 90-day checklist for whoever runs your edge: "
+        "<https://voidly.ai/pq-brief?utm_source=github_action&utm_medium=ci_summary&utm_campaign=pq_tls_check>.",
+    ]
 with open(summary_path, "a") as f:
     f.write("\n".join(lines) + "\n")
 

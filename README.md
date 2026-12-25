@@ -70,6 +70,14 @@ The probe checks the **TLS 1.3 key exchange group only**. It does not check `Cer
 WebPKI trust chains, or application-layer crypto — those are still classical on most of the web. A hybrid KEX is one leg
 of post-quantum readiness, not the whole of it. Results are a single vantage point at a single point in time.
 
+## If a host fails: the $49 Pre-Q-Day TLS Readiness Brief
+
+When the scan finds hosts still on classical `X25519`, the CI summary links to the
+[Pre-Q-Day TLS Readiness Brief](https://voidly.ai/pq-brief?utm_source=github&utm_medium=readme&utm_campaign=pq_tls_check) —
+a $49 one-time, two-page PDF covering up to 10 hostnames within 48 hours: per-host handshake evidence, what a
+classical answer means for harvest-now-decrypt-later, and a 90-day checklist for whoever runs your edge.
+You can ignore it and keep running the free probe — the action never changes behaviour based on it.
+
 ## Run it locally
 
 ```bash
